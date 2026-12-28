@@ -1,4 +1,4 @@
-import { centsToEuros, eurosToCents, hasAtMostTwoDecimals } from './money';
+import { centsToEuros, eurosToCents } from './money';
 
 describe('money', () => {
   it('converts euros to whole cents', () => {
@@ -9,14 +9,5 @@ describe('money', () => {
 
   it('converts cents to euros', () => {
     expect(centsToEuros(1999)).toBe(19.99);
-  });
-
-  it('accepts at most two decimals', () => {
-    for (const amount of [5, 5.1, 5.12, 0.01, 4.35, 1234567.89]) {
-      expect(hasAtMostTwoDecimals(amount)).toBe(true);
-    }
-    for (const amount of [5.123, 0.001, 1.005]) {
-      expect(hasAtMostTwoDecimals(amount)).toBe(false);
-    }
   });
 });

@@ -5,7 +5,3 @@ export function eurosToCents(euros: number): number {
 export function centsToEuros(cents: number): number {
   return cents / 100;
 }
-
-export function hasAtMostTwoDecimals(euros: number): boolean {
-  return centsToEuros(eurosToCents(euros)) === euros;
-}

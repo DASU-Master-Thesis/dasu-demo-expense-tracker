@@ -1,0 +1,31 @@
+<h2 mat-dialog-title>Add expense</h2>
+
+<form [formRoot]="expenseForm">
+  <mat-dialog-content class="fields">
+    <mat-form-field appearance="outline">
+      <mat-label>Description</mat-label>
+      <input matInput [formField]="expenseForm.description" autocomplete="off" />
+      <mat-error>{{ errorMessage(expenseForm.description().errors()) }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Amount</mat-label>
+      <span matTextPrefix>€&nbsp;</span>
+      <input matInput inputmode="decimal" [formField]="expenseForm.amount" autocomplete="off" />
+      <mat-error>{{ errorMessage(expenseForm.amount().errors()) }}</mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Date</mat-label>
+      <input matInput [matDatepicker]="picker" [formField]="expenseForm.date" autocomplete="off" />
+      <mat-datepicker-toggle matIconSuffix [for]="picker" />
+      <mat-datepicker #picker />
+      <mat-error>{{ errorMessage(expenseForm.date().errors()) }}</mat-error>
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close>Cancel</button>
+    <button matButton="filled" type="submit">Add</button>
+  </mat-dialog-actions>
+</form>

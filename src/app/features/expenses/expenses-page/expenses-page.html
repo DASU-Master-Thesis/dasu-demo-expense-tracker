@@ -1,0 +1,8 @@
+<app-page-header heading="Expenses">
+  <button matButton="filled" type="button" (click)="openForm()">
+    <mat-icon>add</mat-icon>
+    Add expense
+  </button>
+</app-page-header>
+
+<app-expense-table [expenses]="expenses()" label="All expenses" />
