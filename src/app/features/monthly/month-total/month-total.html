@@ -1,0 +1,6 @@
+<mat-card appearance="filled">
+  <mat-card-content role="status">
+    <p class="label">Total spent in {{ month() | date: 'MMMM y' }}</p>
+    <p class="total">{{ total() | currency: 'EUR' }}</p>
+  </mat-card-content>
+</mat-card>

@@ -1,0 +1,23 @@
+:host {
+  display: block;
+}
+
+.date,
+.amount {
+  white-space: nowrap;
+}
+
+.description {
+  overflow-wrap: anywhere;
+}
+
+.amount {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 480px) {
+  .cell {
+    padding-inline: 8px;
+  }
+}

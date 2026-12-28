@@ -1,0 +1,14 @@
+:host {
+  display: block;
+}
+
+.expenses {
+  margin-top: 24px;
+}
+
+.empty {
+  margin: 48px 0;
+  text-align: center;
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-large);
+}

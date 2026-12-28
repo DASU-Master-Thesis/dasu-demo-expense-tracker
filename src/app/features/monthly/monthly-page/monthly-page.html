@@ -1,0 +1,15 @@
+<app-page-header heading="Monthly">
+  <app-month-picker [months]="months()" [(month)]="month" />
+</app-page-header>
+
+<app-month-total [month]="month()" [totalCents]="totalCents()" />
+
+@if (expenses().length > 0) {
+  <app-expense-table
+    class="expenses"
+    [expenses]="expenses()"
+    [label]="'Expenses in ' + (month() | date: 'MMMM y')"
+  />
+} @else {
+  <p class="empty">No expenses in {{ month() | date: 'MMMM y' }}.</p>
+}
