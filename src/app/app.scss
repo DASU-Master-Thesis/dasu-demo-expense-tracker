@@ -1,0 +1,28 @@
+.toolbar {
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+
+.links {
+  display: flex;
+  gap: 4px;
+}
+
+.content {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+@media (max-width: 480px) {
+  .toolbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 8px;
+  }
+
+  .content {
+    padding-inline: 8px;
+  }
+}
