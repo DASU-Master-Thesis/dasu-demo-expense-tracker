@@ -1,0 +1,30 @@
+<button
+  matIconButton
+  type="button"
+  aria-label="Previous month"
+  [disabled]="!previous()"
+  disabledInteractive
+  (click)="select(previous())"
+>
+  <mat-icon>chevron_left</mat-icon>
+</button>
+
+<mat-form-field class="field" appearance="outline" subscriptSizing="dynamic">
+  <mat-label>Month</mat-label>
+  <mat-select [value]="month()" [compareWith]="isSameMonth" (valueChange)="select($event)">
+    @for (option of months(); track option.getTime()) {
+      <mat-option [value]="option">{{ option | date: 'MMMM y' }}</mat-option>
+    }
+  </mat-select>
+</mat-form-field>
+
+<button
+  matIconButton
+  type="button"
+  aria-label="Next month"
+  [disabled]="!next()"
+  disabledInteractive
+  (click)="select(next())"
+>
+  <mat-icon>chevron_right</mat-icon>
+</button>

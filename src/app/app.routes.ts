@@ -6,5 +6,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/expenses/expenses-page/expenses-page').then((m) => m.ExpensesPage),
   },
+  {
+    path: 'monthly',
+    loadComponent: () =>
+      import('./features/monthly/monthly-page/monthly-page').then((m) => m.MonthlyPage),
+  },
   { path: '**', redirectTo: 'expenses' },
 ];
